@@ -363,3 +363,10 @@ table.rt{border-collapse:separate; border-spacing:0; font-size:.74rem; min-width
 .notecard .nn{font-weight:800; font-size:.86rem; color:var(--ink);}
 .notecard .nt{font-size:.7rem; font-weight:700; color:var(--muted); text-transform:none;}
 .notecard .nbody{margin:0; color:var(--ink);}
+
+/* changed after upload (Full sheet) */
+.rt td.c.chg{box-shadow:inset 0 0 0 3px #E5172F; position:relative;}
+.rt td.c.chg::after{content:""; position:absolute; top:2px; right:2px; width:7px; height:7px; border-radius:50%; background:#E5172F; box-shadow:0 0 0 1.5px #fff;}
+.legend .sw.chg{background:transparent; box-shadow:inset 0 0 0 2.5px #E5172F;}
+.chg-admin{margin:12px 2px 0;}
+.chg-was{margin:8px 0 0; font-size:.8rem; font-weight:700; color:#E5172F;}
