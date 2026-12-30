@@ -466,3 +466,33 @@ table.rt{border-collapse:separate; border-spacing:0; font-size:.74rem; min-width
 .cell{min-width:0;}
 .cell .cnt{top:7px; bottom:auto; right:7px;}
 :is([data-theme="blaze"],[data-theme="blaze-white"]) .cell .code{align-self:center; font-size:.8rem; padding:0 0 1px;}
+
+/* ===== on duty now + month card ===== */
+.xcard{width:100%; display:flex; align-items:center; gap:12px; text-align:left; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--hair); border-radius:16px; padding:12px 14px; margin-bottom:12px; box-shadow:var(--shadow); cursor:pointer;}
+.xcard:active{transform:scale(.985);}
+.xg-t{flex:1; min-width:0;} .xg-t b{display:block; font-weight:900; font-size:.92rem;} .xg-t small{display:block; font-weight:700; font-size:.76rem; color:var(--muted); margin-top:1px;}
+.xg-go{font-size:1.4rem; color:var(--muted);}
+.xcard{background:linear-gradient(180deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.04) 48%,transparent 49%),radial-gradient(120% 160% at 100% 0,#96301C 0,transparent 62%),#120E0E; color:#FFFDF7; border-color:#3B322F;}
+.xcard .xg-t small,.xcard .xg-go{color:#D3C9C2;}
+.xc-dial{width:38px; height:38px; flex:none; border-radius:50%; background:repeating-conic-gradient(#120E0E 0 6deg,transparent 6deg 30deg),conic-gradient(#FFC917 0 90deg,#fff 90deg 150deg,#B03824 150deg 240deg,#FFC917 240deg 300deg,#B03824 300deg); -webkit-mask:radial-gradient(circle,transparent 9px,#000 10px); mask:radial-gradient(circle,transparent 9px,#000 10px);}
+.xpic{border-radius:18px; overflow:hidden; background:#0C0A0A; min-height:300px; display:grid; place-items:center;} .xpic .empty-msg{color:#D3C9C2;}
+.xpic img{display:block; width:100%; height:auto; max-height:58vh; object-fit:contain;}
+.xparty{position:fixed; inset:0; z-index:40; pointer-events:none; overflow:hidden;}
+.xparty i{position:absolute; top:-20px; width:9px; height:15px; border-radius:2px; animation:xfall 2.4s cubic-bezier(.3,.2,.6,1) both;}
+@keyframes xfall{to{transform:translateY(108vh) rotate(620deg);}}
+
+.xnow{position:relative; overflow:hidden; border-radius:20px; padding:16px; margin-bottom:12px; color:#FFFDF7; border:1px solid #3B322F; box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px rgba(0,0,0,.28);}
+.xnow.day{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 40%,transparent 41%),radial-gradient(circle at 86px 86px,rgba(255,201,23,.42) 0,rgba(176,56,36,.3) 150px,transparent 300px),#120E0E;}
+.xnow.night{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 40%,transparent 41%),radial-gradient(circle at 86px 86px,rgba(255,255,255,.2) 0,transparent 170px),radial-gradient(1.5px 1.5px at 72% 18%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 92% 34%,#fff 99%,transparent),radial-gradient(2px 2px at 84% 12%,#FFD84D 99%,transparent),radial-gradient(1.5px 1.5px at 96% 72%,#fff 99%,transparent),#0C0A0A;}
+.xn-top{display:flex; align-items:center; gap:18px; margin-bottom:12px;}
+.xn-top svg{width:140px; height:140px; flex:none;}
+.xn-track,.xn-arc{fill:none; stroke-width:9;} .xn-track{stroke:rgba(255,255,255,.13);} .xn-arc{stroke:#FFC917; stroke-linecap:round;} .night .xn-arc{stroke:#F3EFE8;}
+.xn-tip{fill:#fff; stroke:#B03824; stroke-width:3.5;}
+.xn-rays path{stroke:#FFC917; stroke-width:4.5; stroke-linecap:round;} .xn-rays{transform-origin:70px 70px; animation:sp 36s linear infinite;}
+.xn-stars circle{fill:#FFD84D; animation:pulse 2.6s ease-in-out infinite;} .xn-stars circle:nth-child(2n){animation-delay:1.1s;}
+.xn-k{font-weight:700; font-size:.86rem; color:#FFD84D;}
+.xn-left{font-weight:900; font-size:2.6rem; line-height:1.05; letter-spacing:-.02em;} .xn-left small{font-size:1.25rem; color:#D3C9C2; letter-spacing:0;}
+.xn-end{font-weight:700; font-size:.82rem; color:#D3C9C2; text-transform:none;}
+.xn-row{display:flex; gap:10px; align-items:baseline; margin-top:7px;} .xn-row span:first-child{width:76px; flex:none; font-weight:900; font-size:.72rem; color:#D3C9C2;} .xn-row p{margin:0; font-weight:700; font-size:.9rem; line-height:1.45;} .xnow .me{color:#FFD84D;}
+.xn-none{margin:0; font-size:.86rem; font-weight:700; color:#D3C9C2; text-transform:none;}
+@media (max-width:350px){.xn-top svg{width:112px; height:112px;} .xn-left{font-size:2.1rem;}}
