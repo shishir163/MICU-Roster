@@ -496,3 +496,19 @@ table.rt{border-collapse:separate; border-spacing:0; font-size:.74rem; min-width
 .xn-row{display:flex; gap:10px; align-items:baseline; margin-top:7px;} .xn-row span:first-child{width:76px; flex:none; font-weight:900; font-size:.72rem; color:#D3C9C2;} .xn-row p{margin:0; font-weight:700; font-size:.9rem; line-height:1.45;} .xnow .me{color:#FFD84D;}
 .xn-none{margin:0; font-size:.86rem; font-weight:700; color:#D3C9C2; text-transform:none;}
 @media (max-width:350px){.xn-top svg{width:112px; height:112px;} .xn-left{font-size:2.1rem;}}
+
+/* ===== full sheet: every row on one screen ===== */
+.xsheet header{margin-bottom:6px;} .xsheet header h1{display:none;} .xsheet header .sub{margin:0; font-size:.84rem;}
+.xsheet .monthbar{margin:0 2px 6px;} .xsheet .status{margin-bottom:6px; flex-wrap:nowrap;} .xsheet .tag{display:block; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:4px 8px;} .xsheet .toolrow{flex:none; gap:5px;} .xsheet .status .mini{padding:7px 9px;} .xsheet .rt thead .stk{padding:2px 6px;} .xsheet .vsw{margin-bottom:6px; padding:2px;} .xsheet .vsw button{padding:6px;}
+.xsheet .tw{max-height:none;}
+.xsheet .rt thead th{padding:2px 0; line-height:1.15;}
+.xsheet .rt tbody td.c,.xsheet .rt tbody td.tot{height:var(--rh,30px);}
+.xsheet .rt tbody .stk{height:var(--rh,30px); padding:0 6px; min-width:146px; max-width:146px;}
+.xsheet .rt tbody .stk .nm{font-size:.68rem; line-height:1.05; letter-spacing:0;}
+.xsheet .rt tbody .stk small{display:none;}
+/* print */
+.sheet-actions [data-act="xPdf"]{white-space:nowrap; padding:13px 6px;}
+.xpage{min-height:0; aspect-ratio:3508/2480; background:#fff;} .xpage .empty-msg{color:#5C544E;}
+#xprint{display:none;}
+@page{size:A4 landscape; margin:0;}
+@media print{body.xprinting{padding:0; margin:0; background:#fff; min-height:0;} body.xprinting>*{display:none !important;} body.xprinting>#xprint{display:block !important; width:297mm; height:209mm; object-fit:contain;}}

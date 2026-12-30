@@ -1,4 +1,5 @@
-// MICU Roster extras: (1) live "on duty now" clock, (2) month card picture to share.
+// MICU Roster extras: (1) live "on duty now" clock, (2) month card picture to share,
+// (3) Full sheet: all rows on one screen, and a one-page A4 print.
 // Loaded before app.js. app.js hands over what is needed through init(); nothing here writes duties.
 window.MICU_X = (() => {
   const HRS = { M5: 12, K2: 12, M11: 24 };
@@ -261,7 +262,87 @@ window.MICU_X = (() => {
     w.innerHTML = Array.from({ length: 60 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cs[i % 4]};animation-delay:${(Math.random() * 0.7).toFixed(2)}s;animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s"></i>`).join("");
     document.body.appendChild(w); setTimeout(() => w.remove(), 4200);
   }
+  // ---------- full sheet: fit every row on the screen ----------
+  function fit() {
+    const tw = document.querySelector(".tw"); document.body.classList.toggle("xsheet", !!tw); if (!tw) return;
+    const nav = document.querySelector(".nav-in"), rows = tw.querySelectorAll("tbody tr").length; if (!nav || !rows) return;
+    const top = tw.getBoundingClientRect().top + window.scrollY, head = tw.querySelector("thead").offsetHeight;
+    const h = Math.floor((nav.getBoundingClientRect().top - 8 - top - head) / rows);
+    tw.style.setProperty("--rh", Math.max(24, Math.min(40, h)) + "px");
+  }
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  // ---------- full sheet: print on one A4 page, landscape ----------
+  const PW = 3508, PH = 2480; // A4 at 300 dpi
+  // Made for a black and white printer: M5 white, K2 grey, M11 black. A duty changed after upload has a thick frame and a corner mark.
+  function drawPrint(ym) {
+    const bg = { M5: "#FFFFFF", K2: "#CFCFCF", M11: "#000000" }, on = { M5: "#000000", K2: "#000000", M11: "#FFFFFF" };
+    const cv = document.createElement("canvas"); cv.width = PW; cv.height = PH;
+    const g = cv.getContext("2d"), n = daysIn(ym), ppl = S.people, base = (S.months[ym] || {}).base, ink = "#000000";
+    g.fillStyle = "#fff"; g.fillRect(0, 0, PW, PH);
+    const M = 100, y0 = 250, wS = 72, wN = 590, wI = 180, x1 = M + wS + wN + wI, dw = (PW - M - x1) / n;
+    const hh = 124, rh = Math.min(138, (PH - y0 - hh - 170) / ppl.length), fs = Math.min(42, rh * 0.42), yb = y0 + hh + ppl.length * rh;
+    text(g, "MICU duty roster", M, 186, 78, { color: ink }); text(g, label(ym), PW - M, 186, 78, { align: "right", color: ink });
+    const mid = (t, x, w, y, h, z, o = {}) => { g.textBaseline = "middle"; text(g, String(t), o.left ? x + 14 : x + w / 2, y + h / 2 + 2, z, { align: o.left ? "left" : "center", color: o.c || ink, max: w - (o.left ? 24 : 10) }); g.textBaseline = "alphabetic"; };
+    mid("No", M, wS, y0, hh, 32); mid("Name", M + wS, wN, y0, hh, 40, { left: true }); mid("ID", M + wS + wN, wI, y0, hh, 40);
+    for (let d = 1; d <= n; d++) { const x = x1 + (d - 1) * dw; mid(d, x, dw, y0 + 6, hh * 0.56, 44); mid(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][dowOf(ym, d)], x, dw, y0 + hh * 0.52, hh * 0.46, 32); }
+    const changed = [];
+    ppl.forEach((p, i) => {
+      const y = y0 + hh + i * rh;
+      mid(i + 1, M, wS, y, rh, fs); mid(p.name, M + wS, wN, y, rh, fs, { left: true }); mid(p.id, M + wS + wN, wI, y, rh, fs);
+      for (let d = 1; d <= n; d++) {
+        const x = x1 + (d - 1) * dw, k = duty(ym, p.id, d), ch = !!base && (((base[p.id] || {})[pad(d)]) || "") !== k;
+        if (k) { g.fillStyle = bg[k]; g.fillRect(x, y, dw, rh); }
+        if (ch) changed.push([x, y, k]);
+        if (k || ch) mid(k || "OFF", x + (ch ? 6 : 0), dw - (ch ? 12 : 0), y, rh, 40, { c: k ? on[k] : ink });
+      }
+    });
+    const ln = (a, b, c, d, w) => { g.strokeStyle = w > 3 ? ink : "#555555"; g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
+    for (let i = 0; i <= ppl.length; i++) ln(M, y0 + hh + i * rh, PW - M, y0 + hh + i * rh, i && i < ppl.length ? 2.5 : 5);
+    ln(M, y0, PW - M, y0, 5); [M, x1, PW - M].forEach((x) => ln(x, y0, x, yb, 5)); [M + wS, M + wS + wN].forEach((x) => ln(x, y0, x, yb, 2.5));
+    for (let d = 1; d < n; d++) ln(x1 + d * dw, y0, x1 + d * dw, yb, 2.5);
+    const mark = (x, y, w, h, k) => {
+      g.strokeStyle = "#fff"; g.lineWidth = 5; g.strokeRect(x + 8, y + 8, w - 16, h - 16);
+      g.strokeStyle = "#000"; g.lineWidth = 15; g.strokeRect(x, y, w, h);
+      g.fillStyle = k === "M11" ? "#fff" : "#000"; g.beginPath(); g.moveTo(x + w - 44, y + 7); g.lineTo(x + w - 7, y + 7); g.lineTo(x + w - 7, y + 44); g.fill();
+    };
+    changed.forEach(([x, y, k]) => mark(x, y, dw, rh, k));
+    if (changed.length) { mark(M + 4, yb + 34, 74, 74, ""); text(g, "Changed duty", M + 100, yb + 85, 40, { color: ink }); }
+    return cv;
+  }
+  // one JPEG on one A4 landscape page
+  async function toPdf(jpg) {
+    const img = new Uint8Array(await jpg.arrayBuffer()), enc = new TextEncoder(), parts = [], off = []; let len = 0;
+    const put = (x) => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (i, body) => { off[i] = len; put(i + " 0 obj\n"); body(); put("\nendobj\n"); };
+    const cmd = "q 841.89 0 0 595.28 0 0 cm /I Do Q";
+    put("%PDF-1.4\n");
+    obj(1, () => put("<</Type/Catalog/Pages 2 0 R>>")); obj(2, () => put("<</Type/Pages/Kids[3 0 R]/Count 1>>"));
+    obj(3, () => put("<</Type/Page/Parent 2 0 R/MediaBox[0 0 841.89 595.28]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>"));
+    obj(4, () => { put(`<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>\nstream\n`); put(img); put("\nendstream"); });
+    obj(5, () => put(`<</Length ${cmd.length}>>\nstream\n${cmd}\nendstream`));
+    const x = len; put("xref\n0 6\n0000000000 65535 f \n" + [1, 2, 3, 4, 5].map((i) => String(off[i]).padStart(10, "0") + " 00000 n \n").join("") + `trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+    return new Blob(parts, { type: "application/pdf" });
+  }
+  async function buildPrint(sh) {
+    try {
+      await fonts(); const cv = drawPrint(sh.ym), jpg = await new Promise((r) => cv.toBlob(r, "image/jpeg", 0.93));
+      cv.width = cv.height = 0; const pdf = await toPdf(jpg); if (S.sheet !== sh) return;
+      sh.url = URL.createObjectURL(jpg); sh.pdf = new File([pdf], `MICU_Roster_${sh.ym}.pdf`, { type: "application/pdf" });
+    } catch (e) { sh.err = "Could not make the page."; }
+    if (S.sheet === sh) X.paint();
+  }
+  const phone = () => matchMedia("(pointer:coarse)").matches;
+  function printSheet(sh) {
+    const dis = sh.pdf ? "" : "disabled";
+    return `<div class="stitle">Print ${label(sh.ym)}</div><p class="sentence" style="margin:6px 0 12px">One A4 page, sideways, made for a black and white printer.${phone() ? " Tap Print, then choose Print in the list that opens." : ""}</p>
+      <div class="xpic xpage">${sh.err ? `<div class="empty-msg">${sh.err}</div>` : sh.url ? `<img src="${sh.url}" alt="Print page, ${label(sh.ym)}">` : '<div class="empty-msg">Making the page…</div>'}</div>
+      <div class="sheet-actions"><button class="btn" data-act="closeSheet">Close</button><button class="btn" data-act="xPdf" ${dis}>Save PDF</button><button class="btn accent" data-act="xDoPrint" ${dis}>Print</button></div>`;
+  }
+
   function sheet(sh) {
+    if (sh.type === "xprint") return printSheet(sh);
     return `<div class="monthbar" style="margin-top:0"><span class="m">${label(sh.ym)}</span><div class="nav"><button data-act="xMon" data-d="-1" aria-label="Previous month">‹</button><button data-act="xMon" data-d="1" aria-label="Next month">›</button></div></div>
       <div class="xpic">${sh.err ? `<div class="empty-msg">${X.esc(sh.err)}</div>` : sh.blob ? `<img src="${sh.url}" alt="My month card, ${label(sh.ym)}">` : '<div class="empty-msg">Making the picture…</div>'}</div>
       <div class="sheet-actions"><button class="btn" data-act="xSave" ${sh.blob ? "" : "disabled"}>Save</button><button class="btn" data-act="xShare" ${sh.blob ? "" : "disabled"}>Share</button><button class="btn done" data-act="closeSheet">Close</button></div>`;
@@ -269,6 +350,18 @@ window.MICU_X = (() => {
   const file = () => { const sh = S.sheet; return sh && sh.blob ? new File([sh.blob], `MICU_My_${sh.ym}.png`, { type: "image/png" }) : null; };
 
   const actions = {
+    xPrint() { if (!S.people.length || !S.loaded[S.ym]) return; const sh = { type: "xprint", ym: S.ym }; X.open(sh); buildPrint(sh); },
+    xPdf() { const f = S.sheet && S.sheet.pdf; if (f) { X.download(f); X.toast("PDF saved"); } },
+    async xDoPrint() {
+      const sh = S.sheet; if (!sh || !sh.pdf) return;
+      if (phone() && navigator.canShare && navigator.canShare({ files: [sh.pdf] })) {
+        try { await navigator.share({ files: [sh.pdf] }); } catch (e) { if (e && e.name !== "AbortError") X.toast("Could not open the list. Use Save PDF."); }
+        return;
+      }
+      let im = document.getElementById("xprint"); if (!im) { im = document.createElement("img"); im.id = "xprint"; im.alt = ""; document.body.appendChild(im); }
+      im.src = sh.url; try { await im.decode(); } catch (e) { /* print anyway */ }
+      document.body.classList.add("xprinting"); window.addEventListener("afterprint", () => document.body.classList.remove("xprinting"), { once: true }); window.print();
+    },
     xCard() { X.open({ type: "mcard", ym: cardMonth() }); build(); },
     xMon(el) { S.sheet.ym = shift(S.sheet.ym, +el.dataset.d); S.sheet.blob = null; S.sheet.err = ""; S.sheet.party = false; X.paint(); build(); },
     xSave() { const f = file(); if (f) { X.download(f); X.toast("Picture saved"); } },
@@ -281,6 +374,6 @@ window.MICU_X = (() => {
   };
   return {
     init(x) { X = x; S = x.S; return actions; },
-    top: () => (X ? nowHome() : ""), home: () => (X ? cardHome() : ""), sheet,
+    top: () => (X ? nowHome() : ""), home: () => (X ? cardHome() : ""), sheet, fit,
   };
 })();
