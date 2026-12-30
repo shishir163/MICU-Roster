@@ -268,7 +268,8 @@ window.MICU_X = (() => {
     const nav = document.querySelector(".nav-in"), rows = tw.querySelectorAll("tbody tr").length; if (!nav || !rows) return;
     const top = tw.getBoundingClientRect().top + window.scrollY, head = tw.querySelector("thead").offsetHeight;
     const h = Math.floor((nav.getBoundingClientRect().top - 8 - top - head) / rows);
-    tw.style.setProperty("--rh", Math.max(24, Math.min(40, h)) + "px");
+    const rh = Math.max(24, Math.min(40, h)); tw.style.setProperty("--rh", rh + "px");
+    tw.querySelectorAll("tbody .nm").forEach((el) => { el.style.fontSize = ""; for (let z = 10.5; el.offsetHeight > rh && z >= 8; z -= 0.5) el.style.fontSize = z + "px"; }); // very long names get smaller, rows stay even
   }
   window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
