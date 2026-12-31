@@ -363,6 +363,7 @@ window.MICU_X = (() => {
       im.src = sh.url; try { await im.decode(); } catch (e) { /* print anyway */ }
       document.body.classList.add("xprinting"); window.addEventListener("afterprint", () => document.body.classList.remove("xprinting"), { once: true }); window.print();
     },
+    fontDrawer() { S.fontOpen = !S.fontOpen; X.render(); },
     xCard() { X.open({ type: "mcard", ym: cardMonth() }); build(); },
     xMon(el) { S.sheet.ym = shift(S.sheet.ym, +el.dataset.d); S.sheet.blob = null; S.sheet.err = ""; S.sheet.party = false; X.paint(); build(); },
     xSave() { const f = file(); if (f) { X.download(f); X.toast("Picture saved"); } },
