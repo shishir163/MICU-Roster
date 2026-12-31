@@ -617,3 +617,6 @@ table.rt{border-collapse:separate; border-spacing:0; font-size:.74rem; min-width
 .drawer+.fonts{margin-top:12px;}
 @media (prefers-reduced-motion:reduce){.drawer svg{transition:none;}}
 :is([data-theme="steel"],[data-theme="steel-night"]) .xt-leaf{background:linear-gradient(180deg,#FFFFFF,#ECEEF1 52%,#C3C7D0);}
+
+/* Roster requests */
+.xr-leaf i{background:var(--m5);} .xr-d .code{visibility:hidden;} .xr-d[aria-pressed="true"]{background:var(--trn); border-color:var(--trn); color:#fff;} .xr-d[aria-pressed="true"] .d,.xr-d[aria-pressed="true"] .code{visibility:visible; color:#fff;}
