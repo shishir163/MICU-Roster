@@ -42,26 +42,44 @@
   const loadFor = (start, end) => { const a = new Set([add(start, -1).slice(0, 7), start.slice(0, 7), end.slice(0, 7)]); a.forEach((m) => X.ensure(m)); return [...a].every((m) => S.loaded[m]); };
 
   // ---------- everyone ----------
-  const row = (s) => { const n = names(s); return `<div class="xt-row${s.end < today() ? " past" : ""}"><span class="xt-date">${span(s)}</span><div><b>${esc(tname(s.type))}</b><p>${n.length ? n.join(", ") : "Nobody yet"}</p>${s.note ? `<small>${esc(s.note)}</small>` : ""}</div></div>`; };
+  const leaf = (s) => { const x = +s.start.slice(8, 10), y = +s.end.slice(8, 10); return `<span class="xt-leaf"><i>${MON[+s.start.slice(5, 7) - 1]}</i><b class="${s.start === s.end ? "" : "two"}">${s.start === s.end ? x : x + "–" + y}</b></span>`; };
+  const mineNext = () => { const me = X.me() && person(X.me()) ? X.me() : ""; return me ? slots().find((q) => q.end >= today() && q.who.includes(me) && (q.st || {})[me] !== "missed") : null; };
+  const when = (s) => { const k = gap(today(), s.start), len = gap(s.start, s.end) + 1; return k > 1 ? "in " + k + " days" : k === 1 ? "tomorrow" : len > 1 ? `today, day ${1 - k} of ${len}` : "today"; };
+  const count = (n) => n + (n === 1 ? " slot" : " slots");
+  const button = (ym, pic, title, sub, tag) => `<button class="xcard xt-card" data-act="xTrain" data-ym="${ym}">${pic}<span class="xg-t"><b>${title}</b><small>${sub}</small>${tag ? `<em>${tag}</em>` : ""}</span><span class="xg-go" aria-hidden="true">›</span></button>`;
+  const blank = '<span class="xt-leaf none"><i>&nbsp;</i><b>T</b></span>';
+
+  // one card on Home; the list opens on tap
   function home() {
     if (!X || !S.people.length) return "";
-    const t = today(), ym = t.slice(0, 7), nx = ymShift(ym, 1), me = X.me() && person(X.me()) ? X.me() : "";
-    let mine = "";
-    if (me) {
-      const s = slots().find((q) => q.end >= t && q.who.includes(me) && (q.st || {})[me] !== "missed");
-      if (s) {
-        const k = gap(t, s.start), len = gap(s.start, s.end) + 1;
-        loadFor(s.start, s.end);
-        const c = clash(me, s.start, s.end);
-        mine = `<div class="xt-big">${esc(tname(s.type))}</div><div class="xt-when"><b>${DOW[dt(s.start).getDay()]}, ${span(s)}</b><span>${k > 1 ? "in " + k + " days" : k === 1 ? "Tomorrow" : len > 1 ? `Today, day ${1 - k} of ${len}` : "Today"}</span></div>${s.note ? `<p class="xt-note">${esc(s.note)}</p>` : ""}${c.length ? `<p class="xt-warn">You also have duty: ${c.join(", ")}</p>` : ""}`;
-      } else mine = '<div class="xt-none">You have no training coming up.</div>';
+    const ym = today().slice(0, 7), nx = ymShift(ym, 1), s = mineNext();
+    if (s) return button("", leaf(s), "My training", `${esc(tname(s.type))}, ${span(s)}`, when(s));
+    const left = inYm(ym).filter((q) => q.end >= today()).length, next = inYm(nx).filter((q) => q.start.slice(0, 7) === nx).length;
+    const soon = slots().find((q) => q.end >= today());
+    const team = left ? count(left) + " still to come this month" : next ? count(next) + " next month" : "Nobody is booked yet";
+    return button("", soon ? leaf(soon) : blank, "Training", (X.me() ? "None for you. " : "") + team);
+  }
+  const row = (s) => {
+    const who = S.people.filter((p) => s.who.includes(p.id)), me = X.me();
+    return `<div class="xt-row${s.end < today() ? " past" : ""}${s.who.includes(me) ? " mine" : ""}">${leaf(s)}<div><b>${esc(tname(s.type))}</b>${who.length ? who.map((p) => `<p>${esc(p.name)}${p.id === me ? ' <span class="me">(Me)</span>' : ""}</p>`).join("") : "<p>Nobody yet</p>"}${s.note ? `<small>${esc(s.note)}</small>` : ""}</div></div>`;
+  };
+  function view(sh) {
+    const now = today().slice(0, 7), nx = ymShift(now, 1), full = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).toLocaleString("en", { month: "long" }) + " " + ym.slice(0, 4);
+    const block = (ym, a) => `<div class="xt-m">${full(ym)}</div>${a.length ? a.map(row).join("") : '<p class="xt-none">Nobody is booked.</p>'}`;
+    let top = "";
+    const s = sh.ym ? null : mineNext();
+    if (s) {
+      loadFor(s.start, s.end); const c = clash(X.me(), s.start, s.end);
+      top = `<div class="xt-hero"><span class="xt-hk">My training</span><b>${esc(tname(s.type))}</b><span>${DOW[dt(s.start).getDay()]}, ${span(s)}</span><em>${when(s)}</em>${s.note ? `<p>${esc(s.note)}</p>` : ""}</div>${c.length ? `<p class="xt-warn">You also have duty: ${c.join(", ")}</p>` : ""}`;
     }
-    const list = (l, a) => (a.length ? `<div class="xt-m">${l}</div>${a.map(row).join("")}` : "");
-    const team = list("This month", inYm(ym)) + list("Next month", inYm(nx).filter((s) => s.start.slice(0, 7) === nx));
-    return `<section class="xtrain">${me ? `<div class="xt-k"><i>T</i>My training</div>${mine}` : '<div class="xt-k"><i>T</i>Training</div>'}<div class="xt-team">${team || '<div class="xt-none">Nobody is booked this month or next month.</div>'}</div></section>`;
+    return `<div class="stitle">Training</div>${top}${sh.ym ? block(sh.ym, inYm(sh.ym)) : block(now, inYm(now)) + block(nx, inYm(nx).filter((q) => q.start.slice(0, 7) === nx))}<div class="sheet-actions"><button class="btn done" data-act="closeSheet">Close</button></div>`;
   }
   const cell = (day) => { const me = X && X.me(), a = me ? on(day, me) : []; return a.length ? { cls: " trn", tag: `<span class="tt" title="${esc(tname(a[0].type))}">T</span>` } : { cls: "", tag: "" }; };
-  const month = (ym) => { const a = X ? inYm(ym) : []; return a.length ? `<div class="od xt-mon"><div class="odt">Training this month</div><p class="xt-key"><i>T</i>marks your own training days</p>${a.map(row).join("")}</div>` : ""; };
+  const month = (ym) => {
+    const a = X ? inYm(ym) : []; if (!a.length) return "";
+    const me = X.me(), my = me ? a.filter((q) => q.who.includes(me)) : [];
+    return `<div class="xt-cal">${button(ym, leaf(my[0] || a[0]), "Training this month", my.length ? "Yours: " + my.map((q) => esc(tname(q.type)) + ", " + span(q)).join("; ") : count(a.length) + ", none for you")}</div>`;
+  };
   const day = (ym, dd) => { const a = X ? on(ym + "-" + dd) : []; return a.length ? `<div class="xt-day">${a.map((s) => `<p><i>T</i><span><b>${esc(tname(s.type))}</b> ${names(s).join(", ")}</span></p>`).join("")}</div>` : ""; };
   const one = (ym, id, dd) => { const a = X ? on(ym + "-" + dd, id) : []; return a.length ? `<p class="xt-warn">In training on this day: ${esc(tname(a[0].type))}, ${span(a[0])}</p>` : ""; };
 
@@ -97,6 +115,7 @@
   }
   const warn = () => { const el = document.getElementById("tWarn"); if (el) el.innerHTML = warnHtml(); };
   function sheet(sh) {
+    if (sh.type === "tview") return view(sh);
     if (sh.type === "ttype") {
       return `<div class="stitle">${sh.id ? "Edit training name" : "Add training name"}</div><div class="field"><label for="tName">Name</label><input class="text-in" id="tName" maxlength="60" value="${esc(sh.id ? tname(sh.id) : "")}" placeholder="e.g. ACLS"></div>
         <div class="sheet-actions">${sh.id ? '<button class="btn danger" data-act="tTypeDel">Delete</button>' : ""}<button class="btn" data-act="closeSheet">Cancel</button><button class="btn done" data-act="tTypeSave">Save</button></div>`;
@@ -200,7 +219,7 @@
   document.addEventListener("input", onField); document.addEventListener("change", (e) => { if (e.target.id === "tImp") { if (e.target.files[0]) readBackup(e.target.files[0]); } else onField(e); });
 
   const init = M.init, shown = M.sheet;
-  M.init = (x) => { const a = init(x); X = x; S = x.S; for (const k in acts) a[k] = (el) => { if (X.admin()) return acts[k](el); }; return a; };
+  M.init = (x) => { const a = init(x); X = x; S = x.S; for (const k in acts) a[k] = (el) => { if (X.admin()) return acts[k](el); }; a.xTrain = (el) => X.open({ type: "tview", ym: el.dataset.ym || "" }); return a; };
   M.sheet = (sh) => (sh.type[0] === "t" ? sheet(sh) : shown(sh));
   M.train = { home, cell, month, day, one, admin };
 })();
