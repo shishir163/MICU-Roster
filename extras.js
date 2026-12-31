@@ -267,9 +267,10 @@ window.MICU_X = (() => {
     const tw = document.querySelector(".tw"); document.body.classList.toggle("xsheet", !!tw); if (!tw) return;
     const nav = document.querySelector(".nav-in"), rows = tw.querySelectorAll("tbody tr").length; if (!nav || !rows) return;
     const top = tw.getBoundingClientRect().top + window.scrollY, head = tw.querySelector("thead").offsetHeight;
-    const h = Math.floor((nav.getBoundingClientRect().top - 8 - top - head) / rows);
-    const rh = Math.max(24, Math.min(40, h)); tw.style.setProperty("--rh", rh + "px");
-    tw.querySelectorAll("tbody .nm").forEach((el) => { el.style.fontSize = ""; for (let z = 10.5; el.offsetHeight > rh && z >= 8; z -= 0.5) el.style.fontSize = z + "px"; }); // very long names get smaller, rows stay even
+    const wide = matchMedia("(min-width:1000px)").matches, foot = wide ? tw.querySelector("tfoot").offsetHeight + 60 : 0; // laptop: the menu is at the side, so the totals and the legend fit too
+    const h = Math.floor(((wide ? window.innerHeight - foot : nav.getBoundingClientRect().top - 8) - top - head) / rows);
+    const rh = Math.max(24, Math.min(wide ? 46 : 40, h)); tw.style.setProperty("--rh", rh + "px");
+    tw.querySelectorAll("tbody .nm").forEach((el) => { el.style.fontSize = ""; for (let z = wide ? 13 : 10.5; el.offsetHeight > rh && z >= 8; z -= 0.5) el.style.fontSize = z + "px"; }); // very long names get smaller, rows stay even
   }
   window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
@@ -363,6 +364,13 @@ window.MICU_X = (() => {
       im.src = sh.url; try { await im.decode(); } catch (e) { /* print anyway */ }
       document.body.classList.add("xprinting"); window.addEventListener("afterprint", () => document.body.classList.remove("xprinting"), { once: true }); window.print();
     },
+    devDrawer() { S.devOpen = !S.devOpen; X.render(); },
+    xLogMon(el) { // change log: one roster month at a time
+      const n = new Date(), k = +el.dataset.d, d = k ? new Date(+S.logYm.slice(0, 4), +S.logYm.slice(5, 7) - 1 + k, 1) : n;
+      const ym = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); if (ym === S.logYm) return;
+      S.logYm = ym; S.log = []; S.logWait = true; S.logOpen = null; X.render(); X.logLoad();
+    },
+    xLogDay(el) { const open = el.getAttribute("aria-expanded") === "true"; S.logOpen = open ? "" : el.dataset.k; X.render(); },
     fontDrawer() { S.fontOpen = !S.fontOpen; X.render(); },
     xCard() { X.open({ type: "mcard", ym: cardMonth() }); build(); },
     xMon(el) { S.sheet.ym = shift(S.sheet.ym, +el.dataset.d); S.sheet.blob = null; S.sheet.err = ""; S.sheet.party = false; X.paint(); build(); },
@@ -379,3 +387,4 @@ window.MICU_X = (() => {
     top: () => (X ? nowHome() : ""), home: () => (X ? cardHome() : ""), sheet, fit,
   };
 })();
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const o = document.getElementById("overlay"); if (o && o.classList.contains("open")) o.click(); } });
