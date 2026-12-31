@@ -64,10 +64,10 @@
     const E = eid && { art: "eid", a: "ঈদ মোবারক", b: eid.n === "Eid-ul-Fitr" ? "ঈদুল ফিতরের শুভেচ্ছা" : "ঈদুল আজহার শুভেচ্ছা" };
     if (E && gap(eid.d, t) <= 1) return E; // the eve, the day and the day after are always Eid
     const at = (d, n, g) => { if (near(y + "-" + d, 0, n - 1, t)) list.push(g); };
-    at("01-01", 2, { art: "year", en: 1, a: "Happy New Year", b: "Welcome " + y }); at("02-14", 2, { art: "flower", a: "শুভ পহেলা ফাল্গুন", b: "বসন্তের রঙিন শুভেচ্ছা" });
+    at("01-01", 2, { art: "year", a: "Happy New Year", b: "Welcome " + y }); at("02-14", 2, { art: "flower", a: "শুভ পহেলা ফাল্গুন", b: "বসন্তের রঙিন শুভেচ্ছা" });
     at("02-21", 2, { art: "minar", a: "অমর একুশে", b: "ভাষা শহীদদের প্রতি বিনম্র শ্রদ্ধা" }); at("03-26", 2, { art: "flag", a: "মহান স্বাধীনতা দিবস", b: "স্বাধীনতার শুভেচ্ছা" });
     at("04-13", 1, { art: "alpona", a: "শুভ চৈত্র সংক্রান্তি", b: "বিদায় " + bn(by) + ", নতুনের অপেক্ষা" }); at("04-14", 2, { art: "alpona", a: "শুভ নববর্ষ " + bn(by), b: "পহেলা বৈশাখের শুভেচ্ছা" });
-    at("05-01", 1, { art: "flag", a: "মহান মে দিবস", b: "সব শ্রমজীবী মানুষকে শ্রদ্ধা" }); at("12-16", 2, { art: "flag", a: "মহান বিজয় দিবস", b: "বিজয়ের শুভেচ্ছা" }); at("12-25", 2, { art: "xmas", en: 1, a: "Merry Christmas", b: "শুভ বড়দিন" });
+    at("05-01", 1, { art: "flag", a: "মহান মে দিবস", b: "সব শ্রমজীবী মানুষকে শ্রদ্ধা" }); at("12-16", 2, { art: "flag", a: "মহান বিজয় দিবস", b: "বিজয়ের শুভেচ্ছা" }); at("12-25", 2, { art: "xmas", a: "Merry Christmas", b: "শুভ বড়দিন" });
     for (const q of year(y)) {
       if (q.n === "Buddha Purnima" && q.d === t) list.push({ art: "flower", a: "শুভ বুদ্ধ পূর্ণিমা", b: "শান্তি ও মৈত্রীর শুভেচ্ছা" });
       if (q.n === "Janmashtami" && q.d === t) list.push({ art: "flower", a: "শুভ জন্মাষ্টমী", b: "আন্তরিক শুভেচ্ছা" });
@@ -91,8 +91,19 @@
     xmas: `<path d="M178 14l26 36h-13l22 30h-15l25 32h-90l25-32h-15l22-30h-13z" fill="#1FA15A"/><path d="M178 14l26 36h-13l22 30h-15l25 32h-45z" fill="#157A43"/><rect x="170" y="112" width="16" height="16" fill="#7A4A21"/><path class="xg-tw" d="M178 0l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#FFD84D"/><g>${[[164, 56, "#FF4F5E"], [186, 62, "#FFD84D"], [156, 90, "#7DE3FF"], [180, 96, "#FF4F5E"], [204, 98, "#FFD84D"], [173, 76, "#fff"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="${c}"/>`).join("")}</g><g fill="#fff" class="xg-tw">${[[104, 30], [122, 72], [98, 106], [228, 26], [232, 72], [134, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>`,
   };
   function greet() {
-    if (!X) return ""; const g = greeting(today()); if (!g) return "";
-    return `<section class="xgreet xg-${g.art}"><svg viewBox="0 0 250 130" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><defs><linearGradient id="xgF" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-color="#000" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".2"/><stop offset=".8" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs>${ART[g.art]}</svg><div><b${g.en ? ' class="en"' : ""}>${g.a}</b><span>${g.b}</span></div></section>`;
+    if (!X) return ""; useFonts(); if (S.settings.greetOff) return ""; const g = greeting(today()); if (!g) return "";
+    return `<section class="xgreet xg-${g.art}"><svg viewBox="0 0 250 130" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><defs><linearGradient id="xgF" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-color="#000" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".2"/><stop offset=".8" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs>${ART[g.art]}</svg><div><b>${g.a}</b><span>${g.b}</span></div></section>`;
+  }
+
+  // ---------- Bangla fonts, chosen by the admin: settings/app.bnFont for the calendar, .greetFont for the greeting ----------
+  const BF = [["Hind Siliguri", "Clean"], ["Noto Sans Bengali", "Google"], ["Anek Bangla", "Modern"], ["Noto Serif Bengali", "Book"], ["Tiro Bangla", "Newspaper"], ["Galada", "Festive"]];
+  const font = (k, d) => (BF.some((f) => f[0] === S.settings[k]) ? S.settings[k] : d), bnFont = () => font("bnFont", "Hind Siliguri"), greetFont = () => font("greetFont", "Galada");
+  function useFonts() { const r = document.documentElement.style; r.setProperty("--bnf", '"' + bnFont() + '"'); r.setProperty("--gf", '"' + greetFont() + '"'); }
+  let openF = "";
+  function fonts() { // two drawers in Admin, Look
+    useFonts();
+    const box = (k, title, now, sample) => `<div class="card"><button class="drawer" data-act="triFontBox" data-k="${k}" aria-expanded="${openF === k}"><span><small>${title}</small><b>${now}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${openF === k ? `<div class="fonts">${BF.map(([n, d]) => `<button class="fontopt bnopt" data-act="triFont" data-k="${k}" data-v="${n}" aria-pressed="${now === n}" style="font-family:'${n}'"><span>${sample}</span><small>${n}<br>${d}</small></button>`).join("")}${k === "greetFont" ? `<button class="fontopt" data-act="triFont" data-k="greetFont" data-v="" aria-pressed="${now === "Off"}"><span>No greeting</span><small>Hide it from Home</small></button>` : ""}</div>` : ""}</div>`;
+    return box("bnFont", "Bangla font, Tri Calendar (for everyone)", bnFont(), "১৭ পৌষ ১৪৩৩") + box("greetFont", "Greeting font, top of Home (for everyone)", S.settings.greetOff ? "Off" : greetFont(), "ঈদ মোবারক<br>Happy New Year");
   }
 
   // ---------- Tri Calendar page ----------
@@ -100,7 +111,7 @@
   const three = (s) => { const b = bangla(s), h = hijri(s); return `<div class="tri3"><div><small>বাংলা</small><b class="bn">${bn(b.d)} ${BM[b.m]}</b><span class="bn">${bn(b.y)} · ${SE[b.m >> 1]}কাল</span></div><div><small>English</small><b>${+s.slice(8)} ${GM[+s.slice(5, 7) - 1]}</b><span>${s.slice(0, 4)} · ${WD[new Date(ms(s)).getUTCDay()]}</span></div>${h ? `<div><small>عربي</small><b class="bn">${bn(h.d)} ${HB[h.m]}</b><span>${ar(h.d)} ${HA[h.m]} ${ar(h.y)}</span></div>` : ""}</div>`; };
   const hrow = (h) => `<button class="tri-row${off(h) ? " off" : ""}${h.d < today() ? " past" : ""}" data-act="triDay" data-d="${h.d}"><i></i><span><b>${esc(h.n)}</b><small class="bn">${h.b}</small></span><em>${dShort(h.d)}</em></button>`;
   function page() {
-    const t = today(); if (!cur) cur = t.slice(0, 7);
+    useFonts(); const t = today(); if (!cur) cur = t.slice(0, 7);
     const y = +cur.slice(0, 4), m = +cur.slice(5, 7) - 1, n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), A = cur + "-01", Z = cur + "-" + pad(n);
     const nx = year(+t.slice(0, 4)).concat(year(+t.slice(0, 4) + 1)).filter((h) => h.d >= t && off(h) && !/ holiday$/.test(h.n))[0], eid = year(+t.slice(0, 4)).concat(year(+t.slice(0, 4) + 1)).find((h) => h.d >= t && /^Eid-ul-(Fitr|Azha)$/.test(h.n));
     const chip = (h) => `<button data-act="triDay" data-d="${h.d}"><b>${esc(h.n)}</b><em>${inDays(gap(t, h.d))}</em></button>`;
@@ -149,6 +160,8 @@
   const line = (s) => { const h = X ? on(s) : []; return h.length ? `<div class="tri-h${h.some(off) ? " off" : ""}"><b>${names(h)}</b></div>` : ""; };
 
   const acts = {
+    triFontBox(el) { openF = openF === el.dataset.k ? "" : el.dataset.k; X.render(); },
+    triFont(el) { if (!X.admin()) return; const { k, v } = el.dataset; X.saveSettings(k === "bnFont" ? { bnFont: v } : v ? { greetFont: v, greetOff: false } : { greetOff: true }); },
     triGo(el) { const k = +el.dataset.k; cur = k ? iso(Date.UTC(+cur.slice(0, 4), +cur.slice(5, 7) - 1 + k, 1)).slice(0, 7) : today().slice(0, 7); X.render(); },
     triDay(el) { X.open({ type: "triday", d: el.dataset.d }); }, triYear() { X.open({ type: "triyear", y: +cur.slice(0, 4) }); }, triMoon() { moonOpen = !moonOpen; X.render(); },
     triSet(el) { if (!X.admin()) return; X.saveSettings({ moon: { [key(+el.dataset.i)]: +el.dataset.v } }); X.toast("Dates moved for everyone"); },
@@ -156,5 +169,5 @@
   const init = M.init, shown = M.sheet;
   M.init = (x) => { const a = init(x); X = x; S = x.S; return Object.assign(a, acts); };
   M.sheet = (sh) => (sh.type === "triday" ? daySheet(sh.d) : sh.type === "triyear" ? yearSheet(sh.y) : shown(sh));
-  M.tri = { page, greet, mark, month, line, bangla, hijri, year, greeting, icon: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M14.6 17.6a3.2 3.2 0 1 1-1.4-4.9 2.6 2.6 0 0 0 1.4 4.9z"/></svg>' };
+  M.tri = { page, greet, fonts, mark, month, line, bangla, hijri, year, greeting, icon: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M14.6 17.6a3.2 3.2 0 1 1-1.4-4.9 2.6 2.6 0 0 0 1.4 4.9z"/></svg>' };
 })();

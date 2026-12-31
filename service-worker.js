@@ -1,12 +1,12 @@
 // Offline shell. Roster data itself is cached by Firestore (IndexedDB), not here.
-const CACHE = "micu-roster-v22";
+const CACHE = "micu-roster-v23";
 const ASSETS = ["./", "./index.html", "./styles.css", "./extras.js", "./training.js", "./requests.js", "./calendar.js", "./app.js", "./xls-writer.js", "./firebase-config.js", "./manifest.json",
   "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png",
   "./fonts/lato-400.woff2", "./fonts/lato-700.woff2",
   "./fonts/roboto-400.woff2", "./fonts/roboto-700.woff2",
   "./fonts/poppins-400.woff2", "./fonts/poppins-700.woff2", "./fonts/poppins-900.woff2",
   "./fonts/nunito-400.woff2", "./fonts/nunito-700.woff2", "./fonts/nunito-900.woff2",
-  "./fonts/lora-400.woff2", "./fonts/lora-700.woff2", "./fonts/lora-900.woff2", "./fonts/baloo-da-800.woff2"];
+  "./fonts/lora-400.woff2", "./fonts/lora-700.woff2", "./fonts/lora-900.woff2", "./fonts/bn-hind-siliguri-be-400.woff2", "./fonts/bn-hind-siliguri-be-700.woff2", "./fonts/bn-galada-be-400.woff2", "./fonts/bn-galada-la-400.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(ASSETS.map((a) => c.add(a).catch(() => {})))));

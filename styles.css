@@ -1,4 +1,19 @@
-@font-face{font-family:"Baloo Da";font-weight:800;font-display:swap;src:url("fonts/baloo-da-800.woff2") format("woff2");unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D;}
+@font-face{font-family:"Hind Siliguri";font-weight:400;font-display:swap;src:url("fonts/bn-hind-siliguri-be-400.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Hind Siliguri";font-weight:700;font-display:swap;src:url("fonts/bn-hind-siliguri-be-700.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Hind Siliguri";font-weight:700;font-display:swap;src:url("fonts/bn-hind-siliguri-la-700.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D;}
+@font-face{font-family:"Noto Sans Bengali";font-weight:400;font-display:swap;src:url("fonts/bn-noto-sans-bengali-be-400.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Noto Sans Bengali";font-weight:700;font-display:swap;src:url("fonts/bn-noto-sans-bengali-be-700.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Noto Sans Bengali";font-weight:700;font-display:swap;src:url("fonts/bn-noto-sans-bengali-la-700.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D;}
+@font-face{font-family:"Anek Bangla";font-weight:400;font-display:swap;src:url("fonts/bn-anek-bangla-be-400.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Anek Bangla";font-weight:700;font-display:swap;src:url("fonts/bn-anek-bangla-be-700.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Anek Bangla";font-weight:700;font-display:swap;src:url("fonts/bn-anek-bangla-la-700.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D;}
+@font-face{font-family:"Noto Serif Bengali";font-weight:400;font-display:swap;src:url("fonts/bn-noto-serif-bengali-be-400.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Noto Serif Bengali";font-weight:700;font-display:swap;src:url("fonts/bn-noto-serif-bengali-be-700.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Noto Serif Bengali";font-weight:700;font-display:swap;src:url("fonts/bn-noto-serif-bengali-la-700.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D;}
+@font-face{font-family:"Tiro Bangla";font-weight:400 900;font-display:swap;src:url("fonts/bn-tiro-bangla-be-400.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Tiro Bangla";font-weight:400 900;font-display:swap;src:url("fonts/bn-tiro-bangla-la-400.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D;}
+@font-face{font-family:"Galada";font-weight:400 900;font-display:swap;src:url("fonts/bn-galada-be-400.woff2") format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+200C-200D,U+20B9,U+25CC;}
+@font-face{font-family:"Galada";font-weight:400 900;font-display:swap;src:url("fonts/bn-galada-la-400.woff2") format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D;}
 @font-face{font-family:"Lato";font-weight:400;font-display:swap;src:url("fonts/lato-400.woff2") format("woff2");}
 @font-face{font-family:"Lato";font-weight:700;font-display:swap;src:url("fonts/lato-700.woff2") format("woff2");}
 @font-face{font-family:"Roboto";font-weight:400;font-display:swap;src:url("fonts/roboto-400.woff2") format("woff2");}
@@ -594,7 +609,8 @@ table.rt{border-collapse:separate; border-spacing:0; font-size:.74rem; min-width
 
 
 /* ===== Tri Calendar, holidays, greeting ===== */
-.bn{font-family:"Baloo Da",var(--font); letter-spacing:0; text-transform:none;}
+:root{--bnf:"Hind Siliguri"; --gf:"Hind Siliguri";}
+.bn{font-family:var(--bnf),var(--font); letter-spacing:0; text-transform:none; font-synthesis:none;}
 .trih{position:relative; overflow:hidden; border-radius:18px; padding:16px; margin-bottom:14px; color:#FFFDF7; border:1px solid var(--xbd); background:linear-gradient(115deg,rgba(255,255,255,0) 62%,rgba(255,255,255,.12) 62.5%,rgba(255,255,255,.03) 75%,transparent 75.5%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 45%,transparent 46%),radial-gradient(120% 160% at 100% 0,var(--xg1) 0,transparent 62%),var(--xb); box-shadow:0 10px 24px rgba(0,0,0,.24);}
 .sheet .trih{margin:12px 0 0;}
 .tri3{display:grid; gap:0;} .tri3>div{display:grid; grid-template-columns:58px 1fr auto; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.16);} .tri3>div:last-child{border-bottom:0;}
@@ -617,14 +633,15 @@ table.rt{border-collapse:separate; border-spacing:0; font-size:.74rem; min-width
 .xgreet{position:relative; overflow:hidden; display:flex; align-items:center; min-height:104px; border-radius:20px; margin-bottom:14px; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(0,0,0,.24);}
 .xgreet::after{content:""; position:absolute; inset:0 0 52% 0; background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.05)); pointer-events:none;}
 .xgreet svg{position:absolute; right:-6px; top:0; height:100%; width:auto;} .xgreet div{position:relative; z-index:1; padding:14px 18px; max-width:66%;}
-.xgreet b{display:block; font-family:"Baloo Da","Poppins",var(--font); font-size:1.75rem; font-weight:800; line-height:1.15; letter-spacing:0; text-transform:none; text-shadow:0 2px 8px rgba(0,0,0,.45);} .xgreet b.en{font-family:"Poppins",var(--font); font-weight:900; font-size:1.5rem;}
-.xgreet span{display:block; margin-top:4px; font-family:"Baloo Da",var(--font); font-size:.94rem; font-weight:700; text-transform:none; text-shadow:0 1px 5px rgba(0,0,0,.5);}
+.xgreet :is(b,span){display:block; font-family:var(--gf),var(--font); letter-spacing:0; text-transform:none; font-synthesis:none;}
+.xgreet b{font-size:1.7rem; font-weight:700; line-height:1.25; text-shadow:0 1px 3px rgba(0,0,0,.35);} .xgreet span{margin-top:3px; font-size:.95rem; font-weight:700; line-height:1.4; text-shadow:0 1px 2px rgba(0,0,0,.35);}
+.fontopt.bnopt{font-size:1.2rem; font-weight:700; line-height:1.4; font-synthesis:none; gap:12px;} .fontopt.bnopt small{flex:none;}
 .xg-year{background:radial-gradient(90% 140% at 80% 20%,#6A35D9 0,transparent 70%),linear-gradient(120deg,#0E1452,#3A1470);} .xg-eid{background:radial-gradient(90% 150% at 85% 10%,#17A08C 0,transparent 70%),linear-gradient(120deg,#063B4A,#0B6B5E);} .xg-flower{background:linear-gradient(120deg,#B3241F,#E8590C 48%,#F5A800);} .xg-minar{background:linear-gradient(120deg,#0A0A0B,#2A2A2E);} .xg-flag{background:linear-gradient(120deg,#00402F,#0B7F5E 60%,#D32336);} .xg-alpona{background:linear-gradient(120deg,#A30F22,#D7263D 55%,#F08A00);} .xg-xmas{background:linear-gradient(120deg,#8E1020,#B71C2E 50%,#0F4F33);}
 .xg-minar::after{display:none;}
 @keyframes xgT{50%{opacity:.35;}} @keyframes xgS{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}} @keyframes xgW{50%{transform:skewY(-2.5deg);}}
 .xg-tw{animation:xgT 2.4s ease-in-out infinite;} .xg-sw{animation:xgS 3.6s ease-in-out infinite;} .xg-wave{animation:xgW 3s ease-in-out infinite; transform-origin:92px 60px;}
 .nav-in button{white-space:nowrap; min-width:0;}
-@media (max-width:360px){.xgreet b{font-size:1.4rem;} .xgreet b.en{font-size:1.2rem;} .tri3 b{font-size:1.1rem;} .nav-in button{font-size:.64rem;}}
+@media (max-width:360px){.xgreet b{font-size:1.35rem;} .tri3 b{font-size:1.1rem;} .nav-in button{font-size:.64rem;}}
 
 /* ===== laptop and other wide screens. Phones never reach this width. ===== */
 @media (min-width:1000px){
@@ -668,7 +685,7 @@ table.rt{border-collapse:separate; border-spacing:0; font-size:.74rem; min-width
   .sheet{top:50%; bottom:auto; max-width:600px; max-height:calc(100vh - 60px); border-radius:22px; padding:22px 24px; opacity:0; pointer-events:none; transform:translateY(-48%); transition:opacity .16s,transform .16s; box-shadow:0 24px 70px rgba(10,12,20,.4);}
   .sheet.open{opacity:1; pointer-events:auto; transform:translateY(-50%);} .sheet .grab{display:none;}
   /* Tri Calendar and greeting */
-  .hm>.xgreet{grid-column:1/-1; min-height:116px; margin:0; display:flex; flex-direction:row;} .hm>.xgreet svg{right:30px;} .hm>.xgreet b{font-size:2.3rem;} .hm>.xgreet b.en{font-size:2.1rem;} .hm>.xgreet span{font-size:1.1rem;}
+  .hm>.xgreet{grid-column:1/-1; min-height:116px; margin:0; display:flex; flex-direction:row;} .hm>.xgreet svg{right:30px;} .hm>.xgreet b{font-size:2.3rem;} .hm>.xgreet span{font-size:1.1rem;}
   .tri{display:grid; grid-template-columns:380px minmax(0,1fr); gap:24px; align-items:start;} .tri-l,.tri-r{display:block; min-width:0;}
   .tri .monthbar{margin-top:0;} .tri-m{display:flex; align-items:baseline; gap:16px;} .tri-m .m{font-size:1.4rem;} .tri-m small{font-size:.92rem; display:flex; gap:18px;}
   .tri .grid,.tri .dow{gap:10px;} .tri .dow span{font-size:.84rem;} .tri .cell{aspect-ratio:auto; height:clamp(74px,calc((100vh - 260px)/6),112px); padding:9px 11px;} .tric .d{font-size:1.2rem;} .tri-b{font-size:.94rem;} .tri-n{display:block; font-size:.72rem; font-weight:800; line-height:1.15; overflow:hidden; max-height:2.3em;}
